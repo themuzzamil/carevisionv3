@@ -1,9 +1,13 @@
 import { Users, AlertTriangle, Activity } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { AddPatientDialog } from '@/components/add-patient-dialog';
 
 export default function DashboardPage() {
   return (
     <div className="flex flex-col gap-8">
+      <div className="flex justify-end">
+        <AddPatientDialog />
+      </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
