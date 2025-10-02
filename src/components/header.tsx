@@ -17,13 +17,13 @@ export function Header() {
          <SidebarTrigger />
        </div>
       <div className="flex w-full items-center justify-end gap-4">
-        <Button variant="ghost" size="icon" className="rounded-full">
+        <Button variant="ghost" size="icon" className="rounded-full w-full">
           <Bell className="h-5 w-5" />
           <span className="sr-only">Toggle notifications</span>
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="secondary" size="icon" className="rounded-full">
+            <Button variant="secondary" size="icon" className="rounded-full w-full">
               <CircleUserRound className="h-6 w-6" />
               <span className="sr-only">Toggle user menu</span>
             </Button>
