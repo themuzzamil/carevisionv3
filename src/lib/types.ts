@@ -1,34 +1,26 @@
 export type Patient = {
   id: string;
   name: string;
-  avatarId: string;
   age: number;
-  gender: 'Male' | 'Female' | 'Other';
-  bloodType: string;
-  medicalHistory: string;
-  currentSymptoms: string;
-  riskScore: number;
-  predictedCondition: string;
-  vitals: Vitals[];
+  contact: string;
+  address: string;
 };
 
-export type DiagnosisSuggestion = {
-  condition: string;
-  likelihood: number;
-  rationale: string;
+export type ClinicalRecord = {
+  id: string;
+  patientId: string;
+  timestamp: string;
+  symptoms: string;
+  report_metadata: {
+    url: string;
+    name: string;
+  }[];
+  ai_analysis: AIAnalysis | null;
 };
 
-export type RecommendedNextSteps = {
-  patientID: string;
-  riskScore: number;
-  predictedCondition: string;
-  recommendedNextStep: string;
-};
-
-export type Vitals = {
-  month: string;
-  heartRate: number;
-  bloodPressureSystolic: number;
-  bloodPressureDiastolic: number;
-  temperature: number;
-};
+export type AIAnalysis = {
+  key_findings: string[];
+  suggested_diagnoses: string[];
+  recommended_tests: string[];
+  alert_level: 'LOW' | 'MEDIUM' | 'HIGH';
+}
