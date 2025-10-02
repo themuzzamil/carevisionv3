@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "Patient": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Patient",
+      "type": "object",
+      "description": "Represents a patient's basic information and record references.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Patient entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "The patient's full name."
+        },
+        "age": {
+          "type": "number",
+          "description": "The patient's age in years."
+        },
+        "contact": {
+          "type": "string",
+          "description": "The patient's contact information (e.g., phone number, email address)."
+        },
+        "address": {
+          "type": "string",
+          "description": "The patient's address."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "age",
+        "contact",
+        "address"
+      ]
+    },
+    "HealthRecord": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "HealthRecord",
+      "type": "object",
+      "description": "Represents a patient's health record, including reports and symptoms.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the HealthRecord entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N HealthRecord)"
+        },
+        "reports": {
+          "type": "array",
+          "description": "An array of file names or URLs for the patient's uploaded reports.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "symptoms": {
+          "type": "string",
+          "description": "A text description of the patient's current symptoms."
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "reports",
+        "symptoms"
+      ]
+    },
+    "AnalysisResult": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AnalysisResult",
+      "type": "object",
+      "description": "Represents the AI-powered analysis results for a patient.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AnalysisResult entity."
+        },
+        "patientId": {
+          "type": "string",
+          "description": "Reference to Patient. (Relationship: Patient 1:N AnalysisResult)"
+        },
+        "healthRecordId": {
+          "type": "string",
+          "description": "Reference to HealthRecord. (Relationship: HealthRecord 1:N AnalysisResult)"
+        },
+        "riskScore": {
+          "type": "number",
+          "description": "The risk score calculated by the AI analysis."
+        },
+        "predictedCondition": {
+          "type": "string",
+          "description": "The predicted health condition based on the AI analysis."
+        },
+        "recommendedNextStep": {
+          "type": "string",
+          "description": "The recommended next step based on the AI analysis."
+        }
+      },
+      "required": [
+        "id",
+        "patientId",
+        "healthRecordId",
+        "riskScore",
+        "predictedCondition",
+        "recommendedNextStep"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/doctors/{doctorId}/patients/{patientId}",
+        "definition": {
+          "entityName": "Patient",
+          "schema": {
+            "$ref": "#/backend/entities/Patient"
+          },
+          "description": "Stores basic patient information. DoctorId is implicitly the owner. Path-based ownership guarantees authorization independence.",
+          "params": [
+            {
+              "name": "doctorId",
+              "description": "The ID of the doctor who owns this patient."
+            },
+            {
+              "name": "patientId",
+              "description": "The unique ID of the patient."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/doctors/{doctorId}/patients/{patientId}/health_records/{healthRecordId}",
+        "definition": {
+          "entityName": "HealthRecord",
+          "schema": {
+            "$ref": "#/backend/entities/HealthRecord"
+          },
+          "description": "Stores health records for a specific patient. DoctorId is implicitly the owner.  Path-based ownership guarantees authorization independence.",
+          "params": [
+            {
+              "name": "doctorId",
+              "description": "The ID of the doctor who owns this patient's health record."
+            },
+            {
+              "name": "patientId",
+              "description": "The ID of the patient to whom this health record belongs."
+            },
+            {
+              "name": "healthRecordId",
+              "description": "The unique ID of the health record."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/doctors/{doctorId}/patients/{patientId}/analysis_results/{analysisResultId}",
+        "definition": {
+          "entityName": "AnalysisResult",
+          "schema": {
+            "$ref": "#/backend/entities/AnalysisResult"
+          },
+          "description": "Stores AI analysis results for a specific patient's health record. DoctorId is implicitly the owner. Path-based ownership guarantees authorization independence.",
+          "params": [
+            {
+              "name": "doctorId",
+              "description": "The ID of the doctor who owns this patient's analysis result."
+            },
+            {
+              "name": "patientId",
+              "description": "The ID of the patient to whom this analysis result belongs."
+            },
+            {
+              "name": "analysisResultId",
+              "description": "The unique ID of the analysis result."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore data structure is designed to ensure data isolation and security by leveraging path-based ownership and structural segregation. Each doctor has exclusive access to their patients' data. The structure consists of a top-level `/doctors/{doctorId}/patients/{patientId}` collection where each patient document contains basic patient information.  Patient-specific health records, analysis results, are stored as subcollections under each patient document which ensures clear ownership. Specifically, `health_records` and `analysis_results` are created as subcollections to the `patients` documents. This approach offers strong isolation and prevents unauthorized data access.  This design ensures Authorization Independence by eliminating the need for `get()` calls in security rules because ownership is inherent in the document path. Also, it supports the required QAPs because each doctor can only `list` patients and associated health records that reside under their specific `/doctors/{doctorId}` path."
+  }
+}
