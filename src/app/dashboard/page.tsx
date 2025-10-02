@@ -1,6 +1,5 @@
 import { Users, AlertTriangle, Activity } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { PatientTable } from '@/components/patient-table';
 
 export default function DashboardPage() {
   return (
@@ -36,9 +35,6 @@ export default function DashboardPage() {
             <p className="text-xs text-muted-foreground">Across all patients</p>
           </CardContent>
         </Card>
-      </div>
-      <div>
-        <PatientTable />
       </div>
     </div>
   );

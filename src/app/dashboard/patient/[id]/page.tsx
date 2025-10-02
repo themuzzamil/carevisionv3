@@ -1,6 +1,5 @@
 import { notFound } from 'next/navigation';
 import { patients } from '@/lib/data';
-import { PatientOverview } from '@/components/patient-overview';
 import { VitalsChart } from '@/components/vitals-chart';
 import { DiagnosisAssistant } from '@/components/diagnosis-assistant';
 import { HistorySummary } from '@/components/history-summary';
@@ -16,7 +15,6 @@ export default function PatientDetailPage({ params }: { params: { id: string } }
   return (
     <div className="grid gap-8 lg:grid-cols-3">
       <div className="lg:col-span-1 flex flex-col gap-8">
-        <PatientOverview patient={patient} />
         <VitalsChart vitals={patient.vitals} />
       </div>
       <div className="lg:col-span-2 flex flex-col gap-8">
