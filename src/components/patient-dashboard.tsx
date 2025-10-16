@@ -6,7 +6,7 @@ import html2canvas from 'html2canvas';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { runAnalysis } from '@/lib/ai';
+import { runAnalysisAction } from '@/app/actions';
 import type { Patient, ClinicalRecord, AIAnalysis } from '@/lib/types';
 
 interface PatientDashboardProps {
@@ -26,7 +26,7 @@ export function PatientDashboard({ patient, records, onAddRecord }: PatientDashb
     setLoading(true);
     setAnalysisResult(null);
     try {
-      const result = await runAnalysis(currentSymptoms, reportUrl);
+      const result = await runAnalysisAction(currentSymptoms, reportUrl);
       setAnalysisResult(result);
       onAddRecord({
         patientId: patient!.id,
